@@ -1,7 +1,7 @@
 /* Testimoni pengunjung lewat Supabase (REST, tanpa library).
    "key" adalah kunci publishable (publik, aman di browser). JANGAN pernah memakai service_role / secret key.
-   Keamanan diatur oleh RLS di supabase/marvel.sql: pengunjung hanya bisa mengirim (status "menunggu")
-   dan hanya bisa membaca testimoni yang sudah "disetujui". */
+   Keamanan diatur oleh RLS di supabase/marvel.sql: kiriman pengunjung otomatis berstatus "disetujui"
+   (trigger di Supabase), dan pengunjung hanya bisa membaca testimoni "disetujui". */
 (function(){
 var SB={url:"https://rxfmwgubbmwlyxeefbdk.supabase.co",key:"sb_publishable_NY_Xxj-ag2977RnU194btQ_b7dik8Q_",table:"marvel_testimoni"};
 function sbReq(q,opt){
@@ -12,24 +12,24 @@ function sbReq(q,opt){
  });
 }
 var S={
-id:{nav:"Testimoni",kick:"Testimoni",h:"Kata pengunjung",lead:"Sudah melihat hasil penelitian kami? Tinggalkan kesan Anda. Testimoni tampil setelah diperiksa tim kami.",
+id:{nav:"Testimoni",kick:"Testimoni",h:"Kata pengunjung",lead:"Sudah melihat hasil penelitian kami? Tinggalkan kesan Anda. Testimoni Anda langsung tampil setelah dikirim.",
  fT:"Tulis testimoni Anda",name:"Nama",namePh:"Nama Anda",role:"Anda adalah",roles:["Pengunjung","Santri","Wali santri","Guru / ustadz","Alumni","Tamu / juri"],
  txPh:"Tulis kesan, saran, atau pendapat Anda tentang penelitian ini…",send:"Kirim testimoni",sending:"Mengirim…",
- thanks:"Terima kasih! Testimoni Anda sudah diterima dan akan tampil setelah disetujui.",
+ thanks:"Terima kasih! Testimoni Anda sudah terkirim dan langsung tampil.",
  needName:"Nama minimal 2 huruf.",needText:"Testimoni minimal 10 huruf.",fail:"Gagal mengirim: ",
  loading:"Memuat testimoni…",slow:"Testimoni belum bisa dimuat. Periksa koneksi Anda lalu muat ulang halaman.",empty:"Belum ada testimoni yang ditampilkan. Jadilah yang pertama.",count:"testimoni",
  priv:"Nama dan isi testimoni akan tampil untuk umum. Jangan menulis data pribadi."},
-en:{nav:"Testimonials",kick:"Testimonials",h:"What visitors say",lead:"Seen our research results? Leave your impression. Testimonials appear after our team reviews them.",
+en:{nav:"Testimonials",kick:"Testimonials",h:"What visitors say",lead:"Seen our research results? Leave your impression. Your testimonial appears right after you send it.",
  fT:"Write your testimonial",name:"Name",namePh:"Your name",role:"You are a",roles:["Visitor","Student","Parent","Teacher","Alumnus","Guest / judge"],
  txPh:"Share your impression, suggestion or opinion about this research…",send:"Send testimonial",sending:"Sending…",
- thanks:"Thank you! Your testimonial was received and will appear once approved.",
+ thanks:"Thank you! Your testimonial was sent and is shown right away.",
  needName:"Your name needs at least 2 letters.",needText:"Your testimonial needs at least 10 characters.",fail:"Could not send: ",
  loading:"Loading testimonials…",slow:"Testimonials could not be loaded. Check your connection and reload the page.",empty:"No testimonials shown yet. Be the first.",count:"testimonials",
  priv:"Your name and testimonial will be public. Do not include personal data."},
-ar:{nav:"الآراء",kick:"الآراء",h:"ماذا يقول الزوار",lead:"هل اطلعتم على نتائج بحثنا؟ اتركوا انطباعكم. تظهر الآراء بعد مراجعة فريقنا لها.",
+ar:{nav:"الآراء",kick:"الآراء",h:"ماذا يقول الزوار",lead:"هل اطلعتم على نتائج بحثنا؟ اتركوا انطباعكم. يظهر رأيك مباشرة بعد إرساله.",
  fT:"اكتب رأيك",name:"الاسم",namePh:"اسمك",role:"أنت",roles:["زائر","طالب","وليّ أمر","معلّم","خرّيج","ضيف / محكّم"],
  txPh:"شارك انطباعك أو اقتراحك أو رأيك في هذا البحث…",send:"إرسال الرأي",sending:"جارٍ الإرسال…",
- thanks:"شكرًا لك! وصل رأيك وسيظهر بعد الموافقة عليه.",
+ thanks:"شكرًا لك! وصل رأيك وهو يظهر الآن مباشرة.",
  needName:"يجب أن يتكون الاسم من حرفين على الأقل.",needText:"يجب أن يتكون الرأي من 10 أحرف على الأقل.",fail:"تعذّر الإرسال: ",
  loading:"جارٍ تحميل الآراء…",slow:"تعذّر تحميل الآراء. تحقق من اتصالك ثم أعد تحميل الصفحة.",empty:"لا توجد آراء معروضة بعد. كن الأول.",count:"رأي",
  priv:"سيظهر اسمك ورأيك للجميع. لا تكتب بيانات شخصية."}
@@ -79,7 +79,7 @@ window.TESTI_BEHAVE=function(L,cleanup){
   if(text.length<10){setMsg(s.needText,true);$("#ttext").focus();return;}
   busy=true;send.disabled=true;send.textContent=s.sending;setMsg("");
   sbReq(SB.table,{method:"POST",headers:{Prefer:"return=minimal"},body:JSON.stringify({nama:name,peran:parseInt($("#trole").value,10)||0,pesan:text.slice(0,600),bahasa:L})}).then(function(){
-   if(dead)return;setMsg(s.thanks);$("#ttext").value="";$("#tcnt").textContent="0";
+   if(dead)return;setMsg(s.thanks);$("#ttext").value="";$("#tcnt").textContent="0";load();
   }).catch(function(err){if(!dead)setMsg(s.fail+(err.message||err),true);}).then(function(){busy=false;if(!dead){send.disabled=false;send.textContent=s.send;}});
  });
  load();
