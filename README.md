@@ -10,11 +10,20 @@ Proyek Supabase: **Website science** (`rxfmwgubbmwlyxeefbdk`). Skema ada di `sup
 
 | Tabel | Isi | Aturan akses publik |
 |---|---|---|
-| `marvel_testimoni` | Testimoni pengunjung (teks) | Kirim: boleh (status otomatis `menunggu`). Baca: hanya yang `disetujui`. Ubah/hapus: tidak. Maks. 20 kiriman per 10 menit. |
+| `marvel_testimoni` | Testimoni pengunjung (teks, video, atau rekaman suara) | Kirim: boleh, langsung tampil (`disetujui`). Baca: hanya yang `disetujui`. Ubah/hapus: tidak. Maks. 20 kiriman per 10 menit. |
+| Storage `marvel-media` (privat) | Berkas video/suara testimoni | Unggah: nama UUID, maks. 15 MB, 15 unggahan/jam, total 400 MB. Baca: lewat signed URL, hanya bila testimoninya `disetujui`. |
 
 Kolom `peran`: 0 Pengunjung, 1 Santri, 2 Wali santri, 3 Guru / ustadz, 4 Alumni, 5 Tamu / juri.
 
-Testimoni video dari versi lama (yang memakai penyimpanan artifact Claude) tidak dibawa; testimoni sekarang berupa teks.
+Untuk menyembunyikan testimoni (termasuk video/suara), ubah `status` menjadi `ditolak`; berkasnya otomatis tidak bisa dibuka lagi.
+
+## Tim Peneliti
+
+Video anggota ada di `video/<key>.mp4` (720x2560: separuh atas warna, separuh bawah masker; digabung WebGL), dengan `video/<key>-poster.webp` dan `-thumb.webp`. Data anggota (urutan, profil, Instagram) ada di `TEAMDATA` dalam `i18n.js`.
+
+## Logo mitra
+
+Taruh `img/logo-i2aspo.png` dan `img/logo-ugm.png` untuk menampilkan logo resmi di footer. Selama berkas belum ada, I2ASPO tampil sebagai teks dan UGM disembunyikan. Maskot (`img/maskot.svg`) dan logo MARVEL (`img/marvel-logo.svg`) bisa diganti dengan berkas resmi bernama sama.
 
 ### Moderasi
 

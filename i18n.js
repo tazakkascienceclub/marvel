@@ -127,8 +127,23 @@ ar:{
  vs:"vₛ"
 }};
 
-// Team slides: photos go in img/team/1.jpg ... 6.jpg (full body). Fill profile text per language below.
-window.TEAMDATA = TEAM.map(function(n,i){return {name:n, photo:"img/team/"+(i+1)+".webp", profile:{id:"",en:"",ar:""}};});
+// Tim Peneliti: urutan tampil sesuai permintaan pemilik situs (Faris, Faiz, Rienandha, Waiz, Aydin, Kenzie).
+// Video: video/<key>.mp4 (720x2560, separuh atas warna, separuh bawah masker), poster & thumb webp.
+window.TEAMDATA = [
+ {key:"faris", name:TEAM[0], ig:"fariszardi",
+  profile:{id:"Santri kelas 10 Pondok Modern Tazakka. Lahir di Jakarta, 20 April 2011.",en:"A 10th-grade student of Pondok Modern Tazakka. Born in Jakarta on 20 April 2011.",ar:"طالب في الصف العاشر بمعهد تزكا الحديث. وُلد في جاكرتا في 20 أبريل 2011."}},
+ {key:"faiz", name:TEAM[1],
+  profile:{id:"Santri Pondok Modern Tazakka. Lahir di Jayapura, 10 Agustus 2010.",en:"A student of Pondok Modern Tazakka. Born in Jayapura on 10 August 2010.",ar:"طالب في معهد تزكا الحديث. وُلد في جايابورا في 10 أغسطس 2010."}},
+ {key:"rienandha", name:TEAM[3], ig:"Kaffabilll_",
+  profile:{id:"Santri Pondok Modern Tazakka. Lahir di Batang, 17 Desember 2010.",en:"A student of Pondok Modern Tazakka. Born in Batang on 17 December 2010.",ar:"طالب في معهد تزكا الحديث. وُلد في باتانغ في 17 ديسمبر 2010."}},
+ {key:"waiz", name:TEAM[5],
+  profile:{id:"Santri kelas 10 Pondok Modern Tazakka. Tinggal di Bandung, Jawa Barat.",en:"A 10th-grade student of Pondok Modern Tazakka. Lives in Bandung, West Java.",ar:"طالب في الصف العاشر بمعهد تزكا الحديث. يسكن في باندونغ، جاوة الغربية."}},
+ {key:"aydin", name:TEAM[2],
+  profile:{id:"Santri kelas 10 Pondok Modern Tazakka. Tinggal di Batam.",en:"A 10th-grade student of Pondok Modern Tazakka. Lives in Batam.",ar:"طالب في الصف العاشر بمعهد تزكا الحديث. يسكن في باتام."}},
+ {key:"kenzie", name:TEAM[4],
+  profile:{id:"Santri Pondok Modern Tazakka. Lahir di Batang, 5 Oktober 2011.",en:"A student of Pondok Modern Tazakka. Born in Batang on 5 October 2011.",ar:"طالب في معهد تزكا الحديث. وُلد في باتانغ في 5 أكتوبر 2011."}}
+];
+TEAMDATA.forEach(function(m){m.video="video/"+m.key+".mp4";m.photo="video/"+m.key+"-poster.webp";m.thumb="video/"+m.key+"-thumb.webp";});
 Object.assign(T.id,{
  tabText:"Baca di web", tabPdf:"Lihat PDF", dl:"Unduh PDF", openTab:"Buka di tab baru", pg:"Halaman", zoomIn:"Perbesar", zoomOut:"Perkecil",
  dlFail:"Unduhan tidak bisa dimulai dari sini. File PDF dibuka di tab baru, simpan dari sana.",
@@ -145,8 +160,42 @@ Object.assign(T.ar,{
  prev:"السابق", next:"التالي", pause:"إيقاف مؤقت", profPh:"سيظهر هنا ملف تعريفي مختصر لهذا العضو.", slideT:"أضواء على الفريق"
 });
 
-// Team line-up: set video (side-by-side colour|alpha mp4) per member. Shared sample for now.
-TEAMDATA.forEach(function(m){m.thumb=m.photo;});
-Object.assign(T.id,{luTitle:"Susunan Tim Peneliti",luSub:"Enam penyusun, satu tim",profLabel:"Profil",instLabel:"Institusi",roleLabel:"Peran",noLabel:"No."});
-Object.assign(T.en,{luTitle:"Research Team Line-up",luSub:"Six authors, one team",profLabel:"Profile",instLabel:"Institution",roleLabel:"Role",noLabel:"No."});
-Object.assign(T.ar,{luTitle:"تشكيلة فريق البحث",luSub:"ستة مؤلفين، فريق واحد",profLabel:"نبذة",instLabel:"المؤسسة",roleLabel:"الدور",noLabel:"رقم"});
+Object.assign(T.id,{luTitle:"Susunan Tim Peneliti",luSub:"Enam penyusun, satu tim",profLabel:"Profil",instLabel:"Institusi",roleLabel:"Peran",noLabel:"No.",igLabel:"Instagram"});
+Object.assign(T.en,{luTitle:"Research Team Line-up",luSub:"Six authors, one team",profLabel:"Profile",instLabel:"Institution",roleLabel:"Role",noLabel:"No.",igLabel:"Instagram"});
+Object.assign(T.ar,{luTitle:"تشكيلة فريق البحث",luSub:"ستة مؤلفين، فريق واحد",profLabel:"نبذة",instLabel:"المؤسسة",roleLabel:"الدور",noLabel:"رقم",igLabel:"إنستغرام"});
+
+// Profil Pondok Modern Tazakka (sumber: tazakka.or.id/sejarah-tazakka dan gontornews.com, diakses Des 2026)
+Object.assign(T.id,{
+ pmtK:"Profil pondok", pmtT:"Mengenal Pondok Modern Tazakka",
+ pmtP:"Pondok Modern Tazakka berada di Desa Sidayu, Kecamatan Bandar, Kabupaten Batang, Jawa Tengah. Gagasannya berawal dari pesan orang tua para pendiri pada 1988, lalu diwujudkan oleh tiga bersaudara, KH. Anang Rikza Masyhadi, KH. Anizar Masyhadi, dan Anisia Kumala Masyhadi, sepulang menuntut ilmu di Universitas Al-Azhar Kairo. Pondok ini berdiri secara mandiri, tidak berafiliasi dengan politik praktis maupun organisasi tertentu, dan bercita-cita melahirkan generasi yang berilmu, berakhlak, dan bermanfaat bagi umat.",
+ pmtNums:[["±14","ha","Luas kampus"],["2009","","Ikrar wakaf tanah"],["178","","Santri perdana (2013)"],["±800","","Santri (2022)"]],
+ pmtTlT:"Perjalanan pondok",
+ pmtTl:[["2009","Tanah wakaf diikrarkan dan pembangunan pondok dimulai (6 September)."],["2010","Peletakan batu pertama oleh Syaikh Dr. Rajab Deeb."],["2011","Peletakan batu pertama Masjid Az-Zaky (15 Januari)."],["2012","Masjid Az-Zaky diresmikan (13 Juli) dan yayasan pondok resmi berdiri."],["2013","Kegiatan belajar KMI dimulai dengan 178 santri perdana dan 35 guru."],["2016","Mendapat pengakuan muadalah dari Kementerian Agama RI (2 September)."],["2019","Mendapat pengakuan kesetaraan dari Universitas Al-Azhar Kairo (19 Januari)."]],
+ pmtPrT:"Pendidikan dan program",
+ pmtPr:[["Sistem KMI","Kulliyatul Mu'allimin Al-Islamiyah, kurikulum pesantren modern yang mengikuti pola Pondok Modern Darussalam Gontor."],["Al-Qur'an","Program tahsin dan tahfidz Al-Qur'an untuk para santri."],["Santri menulis","Kurikulum jurnalistik dan Gerakan Santri Menulis."],["Pondok digital","Sistem pembayaran nontunai yang dikembangkan sendiri oleh tim IT pondok."],["Dakwah dan sosial","Tiga bidang garapan: pendidikan, dakwah, dan sosial, termasuk LAZIS dan wakaf produktif."],["Jejaring alumni","Alumni melanjutkan studi di dalam negeri dan ke luar negeri, antara lain Mesir, Turki, Tunisia, Pakistan, dan Tiongkok."]],
+ pmtWaterT:"Pondok dan penelitian ini", pmtSrc:"Sumber: situs resmi tazakka.or.id dan Gontornews.", pmtWeb:"Kunjungi tazakka.or.id"
+});
+Object.assign(T.en,{
+ pmtK:"About the school", pmtT:"Getting to know Pondok Modern Tazakka",
+ pmtP:"Pondok Modern Tazakka is in Sidayu village, Bandar district, Batang regency, Central Java. The idea began with a wish of the founders' parents in 1988 and was realised by three siblings, KH. Anang Rikza Masyhadi, KH. Anizar Masyhadi and Anisia Kumala Masyhadi, after they returned from studying at Al-Azhar University in Cairo. The school is independent, not tied to party politics or any particular organisation, and aims to raise a generation that is knowledgeable, of good character and useful to society.",
+ pmtNums:[["≈14","ha","Campus area"],["2009","","Land endowed (waqf)"],["178","","First students (2013)"],["≈800","","Students (2022)"]],
+ pmtTlT:"Milestones",
+ pmtTl:[["2009","The land was endowed as waqf and construction began (6 September)."],["2010","Foundation stone laid by Sheikh Dr. Rajab Deeb."],["2011","Foundation stone of the Az-Zaky Mosque laid (15 January)."],["2012","The Az-Zaky Mosque opened (13 July) and the school's foundation was formally established."],["2013","KMI classes began with 178 first students and 35 teachers."],["2016","Muadalah (equivalence) recognition from Indonesia's Ministry of Religious Affairs (2 September)."],["2019","Equivalence recognition from Al-Azhar University, Cairo (19 January)."]],
+ pmtPrT:"Education and programmes",
+ pmtPr:[["KMI system","Kulliyatul Mu'allimin Al-Islamiyah, the modern pesantren curriculum modelled on Pondok Modern Darussalam Gontor."],["The Qur'an","Tahsin (recitation) and tahfidz (memorisation) programmes for students."],["Students who write","A journalism curriculum and the Gerakan Santri Menulis writing movement."],["A digital campus","A cashless payment system built by the school's own IT team."],["Outreach and social work","Three fields of work: education, dakwah and social work, including LAZIS and productive waqf."],["Alumni network","Alumni continue their studies in Indonesia and abroad, including Egypt, Turkey, Tunisia, Pakistan and China."]],
+ pmtWaterT:"The school and this research", pmtSrc:"Sources: the official site tazakka.or.id and Gontornews.", pmtWeb:"Visit tazakka.or.id"
+});
+Object.assign(T.ar,{
+ pmtK:"نبذة عن المعهد", pmtT:"تعرّف على معهد تزكا الحديث",
+ pmtP:"يقع معهد تزكا الحديث في قرية سيدايو، ناحية باندار، محافظة باتانغ، جاوة الوسطى. بدأت فكرته بوصية من والدي المؤسسين سنة 1988، ثم حققها ثلاثة إخوة هم الشيخ أنانغ رزقا مشهدي والشيخ أنيزار مشهدي وأنيسيا كومالا مشهدي بعد عودتهم من الدراسة في جامعة الأزهر بالقاهرة. المعهد مستقل، لا ينتمي إلى السياسة الحزبية ولا إلى منظمة بعينها، ويطمح إلى إعداد جيل عالم ذي خلق نافع للأمة.",
+ pmtNums:[["≈14","هكتار","مساحة الحرم"],["2009","","وقف الأرض"],["178","","الطلاب الأوائل (2013)"],["≈800","","الطلاب (2022)"]],
+ pmtTlT:"مسيرة المعهد",
+ pmtTl:[["2009","وُقفت الأرض وبدأ بناء المعهد (6 سبتمبر)."],["2010","وضع حجر الأساس على يد الشيخ الدكتور رجب ديب."],["2011","وضع حجر الأساس لمسجد الزكي (15 يناير)."],["2012","افتتاح مسجد الزكي (13 يوليو) وتأسيس مؤسسة المعهد رسميًا."],["2013","بدء الدراسة في KMI بـ178 طالبًا أول و35 معلمًا."],["2016","الحصول على اعتراف المعادلة من وزارة الشؤون الدينية الإندونيسية (2 سبتمبر)."],["2019","الحصول على اعتراف المعادلة من جامعة الأزهر بالقاهرة (19 يناير)."]],
+ pmtPrT:"التعليم والبرامج",
+ pmtPr:[["نظام KMI","كلية المعلمين الإسلامية، منهج المعهد الحديث على نمط معهد دار السلام كونتور الحديث."],["القرآن الكريم","برامج التحسين والتحفيظ للطلاب."],["طلاب يكتبون","منهج للصحافة وحركة «الطلاب يكتبون»."],["معهد رقمي","نظام دفع غير نقدي طوّره فريق تقنية المعلومات في المعهد."],["الدعوة والعمل الاجتماعي","ثلاثة مجالات: التعليم والدعوة والعمل الاجتماعي، ومنها مؤسسة الزكاة والوقف المنتج."],["شبكة الخريجين","يواصل الخريجون دراستهم داخل إندونيسيا وخارجها، ومنها مصر وتركيا وتونس وباكستان والصين."]],
+ pmtWaterT:"المعهد وهذا البحث", pmtSrc:"المصادر: الموقع الرسمي tazakka.or.id وموقع غونتور نيوز.", pmtWeb:"زيارة tazakka.or.id"
+});
+// Maskot MARVEL: sapaan singkat per halaman
+Object.assign(T.id,{mascotName:"Marvi", mascot:{home:"Halo! Aku Marvi, penjaga mata air Tazakka.",article:"Baca naskah lengkapnya, atau lihat versi PDF.",team:"Kenalan dengan enam peneliti MARVEL!",inst:"Ini pondok tempat kami belajar dan meneliti.",gallery:"Lihat perangkat dan lokasi pemasangan.",testi:"Tinggalkan kesan lewat tulisan, video, atau suara.",dash:"Semua hasil uji ada di sini."}, partnerT:"Institusi dan kompetisi"});
+Object.assign(T.en,{mascotName:"Marvi", mascot:{home:"Hi! I'm Marvi, keeper of the Tazakka spring.",article:"Read the full paper, or open the PDF.",team:"Meet the six MARVEL researchers!",inst:"This is the school where we study and research.",gallery:"See the devices and the installation site.",testi:"Leave a note in writing, on video or by voice.",dash:"Every test result is here."}, partnerT:"Institution and competition"});
+Object.assign(T.ar,{mascotName:"مارفي", mascot:{home:"مرحبًا! أنا مارفي، حارس عين تزكا.",article:"اقرأ البحث كاملًا أو افتح ملف PDF.",team:"تعرّف على باحثي MARVEL الستة!",inst:"هذا هو المعهد الذي ندرس ونبحث فيه.",gallery:"شاهد الأجهزة وموقع التركيب.",testi:"اترك رأيك كتابةً أو بالفيديو أو بالصوت.",dash:"كل نتائج الاختبار هنا."}, partnerT:"المؤسسة والمسابقة"});
