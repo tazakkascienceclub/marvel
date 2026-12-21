@@ -67,3 +67,8 @@ footer .partners small{font:700 11px var(--mono);letter-spacing:.16em;text-trans
 @media (prefers-reduced-motion:reduce){#maskot img{animation:none}#maskot.say .mkb{animation:none;opacity:1;transform:none}}
 @media print{#maskot{display:none}}
 .ttabs button{display:inline-flex;align-items:center;justify-content:center;gap:6px;white-space:nowrap}
+
+/* dashboard (iframe) */
+.dashframe{margin:8px 0 0;background:#9ED2E3}
+.dashframe iframe{display:block;width:100%;height:max(780px,calc(100vh - 70px));border:0}
+.dashopen{margin:14px 0 0;text-align:center}
