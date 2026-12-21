@@ -4,6 +4,8 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>MARVEL · KMI Pondok Modern Tazakka</title>
+<link rel="icon" href="img/marvel-logo.svg" type="image/svg+xml">
+<meta name="theme-color" content="#0a84cc">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Newsreader:opsz,wght@6..72,400;6..72,600&family=Noto+Naskh+Arabic:wght@400;600&family=Cairo:wght@400;600;700&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
@@ -16,7 +18,7 @@
 <div id="progress"></div>
 <header class="bar">
   <div class="wrap bar-in">
-    <a class="brand" href="#home"><img src="img/logo.jpg" alt="" width="38" height="38"><span>MARVEL<small id="brandSub"></small></span></a>
+    <a class="brand" href="#home"><img src="img/marvel-logo.svg" alt="MARVEL" width="38" height="38"><span>MARVEL<small id="brandSub"></small></span></a>
     <nav class="nav" id="nav" aria-label="Menu"></nav>
     <div class="tools">
       <div class="lang" role="group" aria-label="Language">
@@ -34,7 +36,17 @@
   </div>
 </header>
 <main id="app"></main>
-<footer><div class="wrap"><span><img src="img/logo.jpg" alt="" width="30" height="30"><span id="footL"></span></span><span id="footR"></span></div></footer>
+<footer>
+ <div class="wrap partners"><small id="partnerT"></small>
+  <span class="plogos">
+   <img src="img/logo.jpg" alt="Pondok Modern Tazakka" height="40">
+   <img src="img/logo-i2aspo.png" alt="I2ASPO" height="40" onerror="this.replaceWith(Object.assign(document.createElement('b'),{className:'ptxt',textContent:'I2ASPO'}))">
+   <img src="img/logo-ugm.png" alt="Universitas Gadjah Mada" height="40" onerror="this.remove()">
+  </span>
+ </div>
+ <div class="wrap"><span><img src="img/marvel-logo.svg" alt="" width="30" height="30"><span id="footL"></span></span><span id="footR"></span></div>
+</footer>
+<button type="button" id="maskot" aria-label="Marvi"><span class="mkb" id="mkb" aria-live="polite"></span><img src="img/maskot.svg" alt="Marvi" width="84" height="105"></button>
 <div id="lb" role="dialog" aria-modal="true"><button type="button" id="lbx" aria-label="Close">×</button><img id="lbi" alt=""><p id="lbc"></p></div>
 <div id="tip"></div>
 
